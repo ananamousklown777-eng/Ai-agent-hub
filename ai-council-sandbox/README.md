@@ -28,7 +28,7 @@ Add these environment variables in the new Render service's Environment settings
 
 Never paste either secret into chat or commit it to GitHub. Do not reuse your Groq key as the Council access password.
 
-After deployment, open the service URL plus `/health`. A healthy response should show `ok: true` and `configured: true`.
+After deployment, open the service URL plus `/health`. A healthy response should show `ok: true` and `configured: true`. **Important:** `configured: true` only confirms that the required environment variables are present; it does not validate the Groq credential, confirm model access, or prove that a complete three-agent request will succeed. Before relying on the service, run a non-sensitive authenticated end-to-end test and verify all three agent responses.
 
 The protected endpoint is `POST /council`. Send JSON with a `question` and optional `urls` array (up to three HTTPS webpages), and include your Council password in the `x-council-key` request header. The endpoint runs Quinn, then Delta, then Sol and returns all three responses. The health endpoint does not reveal secrets.
 
@@ -45,6 +45,7 @@ You can supply more than one HTTPS page URL after the question. It does not auto
 ## Current limitations
 
 - This is an experimental prototype, not a continuously running group of conscious agents.
+- The single shared `COUNCIL_ACCESS_KEY` is for controlled, invited testing only. It is not individual customer authentication, a subscription entitlement, or public-service abuse protection. Do not use this access model for paid public customers.
 - The Council API requires a provider key and internet access from the deployed server.
 - Webpage fetching uses basic safeguards but is not a hardened security boundary. Treat outputs as unverified and do not send sensitive data.
 - Groq Free access has rate limits; requests may be rejected when limits are reached. Check Groq's current rate-limit documentation for your account.
